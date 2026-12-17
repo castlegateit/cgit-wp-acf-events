@@ -28,6 +28,8 @@ The Events Settings menu, which appears within the main Settings menu, lets you 
 *   `cgit_wp_events_calendar_plus_1_event`: text of the "+ 1 event" link in the full calendar.
 *   `cgit_wp_events_calendar_time_format`: time format used for events in the full calendar.
 *   `cgit_wp_events_calendar_link_events`: link calendar events directly to the event? Default is `true`. If `false`, days with a single event (and events in the full calendar) link to the day archive instead.
+*   `cgit_wp_events_calendar_bounds`: range of months the calendar may display, as an array with `min` and `max` `DateTimeImmutable` values (the first day of each month). Calendar URLs and date archives outside the range return a 404.
+*   `cgit_wp_events_sitemap_cutoff`: a `DateTimeInterface` date. Events that ended before this date are left out of the WordPress and Yoast SEO sitemaps. Default is `null`, which includes all events.
 
 ### Examples
 

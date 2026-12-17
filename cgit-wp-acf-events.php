@@ -5,7 +5,7 @@ Plugin Name: Castlegate IT WP ACF Events
 Plugin URI: https://github.com/castlegateit/cgit-wp-acf-events/
 Description: A simple and easy to use events interface with complete developer
 control.
-Version: 1.9.5
+Version: 1.10.0
 Author: Castlegate IT
 Author URI: http://www.castlegateit.co.uk/
 */
@@ -14,7 +14,7 @@ Author URI: http://www.castlegateit.co.uk/
 /**
  * Constants
  */
-define('CGIT_EVENTS_VERSION', '1.9.5');
+define('CGIT_EVENTS_VERSION', '1.10.0');
 define('CGIT_EVENTS_POST_TYPE', 'event');
 define('CGIT_EVENTS_POST_TYPE_CATEGORY', 'event-category');
 
@@ -28,6 +28,7 @@ include('fields.php');
 include('rewrite.php');
 include('query.php');
 include('robots.php');
+include('sitemap.php');
 include('activation.php');
 include('calendar.php');
 include('widget.php');

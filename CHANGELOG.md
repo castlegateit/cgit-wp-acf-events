@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.10.0 (2026-12-17)
+
+### Added
+
+*   Added the `cgit_wp_events_calendar_bounds` filter to change the range of months the calendar may display.
+*   Added the `cgit_wp_events_sitemap_cutoff` filter to leave past events out of the WordPress and Yoast SEO sitemaps.
+
+### Changed
+
+*   Calendar previous/next month and year links now point to the events archive instead of the current page, so the calendar no longer creates navigation URLs for every page it appears on.
+
 ## 1.9.5 (2026-10-13)
 
 ### Added

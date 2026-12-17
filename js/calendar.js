@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const minMonth = parseInt(calendar.dataset.cgitEventsMinMonth, 10);
     const maxYear = parseInt(calendar.dataset.cgitEventsMaxYear, 10);
     const maxMonth = parseInt(calendar.dataset.cgitEventsMaxMonth, 10);
+    const url = calendar.dataset.cgitEventsUrl || '';
 
     let prevYearLink;
     let prevMonthLink;
@@ -218,7 +219,7 @@ document.addEventListener('DOMContentLoaded', function () {
             let dest = target(offset);
 
             if (inRange(dest)) {
-                link.setAttribute('href', '?cgit-year=' + dest.year + '&cgit-month=' + dest.month);
+                link.setAttribute('href', url + '?cgit-year=' + dest.year + '&cgit-month=' + dest.month);
                 link.style.display = '';
             } else {
                 link.removeAttribute('href');

@@ -155,6 +155,7 @@ class Cgit_event_calendar {
         $out .= ' data-cgit-events-min-month="' . esc_attr($this->minDate->format('m')) . '"';
         $out .= ' data-cgit-events-max-year="' . esc_attr($this->maxDate->format('Y')) . '"';
         $out .= ' data-cgit-events-max-month="' . esc_attr($this->maxDate->format('m')) . '"';
+        $out .= ' data-cgit-events-url="' . esc_attr(get_post_type_archive_link(CGIT_EVENTS_POST_TYPE)) . '"';
         $out.= " data-cgit-events-year=\"" . $this->year . "\"";
         $out.= " data-cgit-events-month=\"" . $this->month . "\">\n";
         $out.= $this->header();
@@ -197,6 +198,10 @@ class Cgit_event_calendar {
         $prev_date->modify('-1 month');
         $next_date->modify('+1 month');
 
+        // Navigation links point to the events archive, not the current page,
+        // so the calendar does not create URLs for every page it appears on
+        $base = get_post_type_archive_link(CGIT_EVENTS_POST_TYPE);
+
         $out = "<thead>\n";
         $out.= "<tr>\n";
 
@@ -209,7 +214,7 @@ class Cgit_event_calendar {
                 'cgit-month' => $prev_year_date->format('n')
             ));
 
-            $out.= "<a rel=\"nofollow\" href=\"?" . htmlentities($prev_year_link) . "\"><span>";
+            $out.= "<a rel=\"nofollow\" href=\"" . htmlentities($base . '?' . $prev_year_link) . "\"><span>";
             $out.= $this->options['format_prev_year'] . "</span></a>";
         }
 
@@ -224,7 +229,7 @@ class Cgit_event_calendar {
                 'cgit-month' => $prev_date->format('n')
             ));
 
-            $out.= "<a rel=\"nofollow\" href=\"?" . htmlentities($prev_month_link) . "\"><span>";
+            $out.= "<a rel=\"nofollow\" href=\"" . htmlentities($base . '?' . $prev_month_link) . "\"><span>";
             $out.= $this->options['format_prev_month'] . "</span></a>";
         }
 
@@ -252,7 +257,7 @@ class Cgit_event_calendar {
                 'cgit-month' => $next_date->format('n')
             ));
 
-            $out.= "<a rel=\"nofollow\" href=\"?" . htmlentities($next_month_link) . "\"><span>";
+            $out.= "<a rel=\"nofollow\" href=\"" . htmlentities($base . '?' . $next_month_link) . "\"><span>";
             $out.= $this->options['format_next_month'] . "</span></a>";
         }
 
@@ -267,7 +272,7 @@ class Cgit_event_calendar {
                 'cgit-month' => $next_year_date->format('n')
             ));
 
-            $out.= "<a rel=\"nofollow\" href=\"?" . htmlentities($next_year_link) . "\"><span>";
+            $out.= "<a rel=\"nofollow\" href=\"" . htmlentities($base . '?' . $next_year_link) . "\"><span>";
             $out.= $this->options['format_next_year'] . "</span></a>";
         }
 

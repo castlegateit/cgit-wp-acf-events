@@ -26,7 +26,8 @@ function cgit_wp_events_sanitize_event_id(?int $event_id = null): ?int
  *
  * Runs from the month of the earliest event start date to the month of the
  * latest event end date, extended to include the current month. Both dates are
- * the first day of the month at midnight.
+ * the first day of the month at midnight. The range can be changed with the
+ * cgit_wp_events_calendar_bounds filter.
  *
  * @return array{min: DateTimeImmutable, max: DateTimeImmutable}
  */
@@ -86,10 +87,10 @@ function cgit_wp_events_get_calendar_bounds(): array
         }
     }
 
-    $bounds = [
+    $bounds = apply_filters('cgit_wp_events_calendar_bounds', [
         'min' => $min,
         'max' => $max,
-    ];
+    ]);
 
     return $bounds;
 }
